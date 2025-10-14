@@ -1,0 +1,16 @@
+_target_: src.datamodules.skin_lesion_datamodule.SkinLesionDataModule
+
+cfg:
+  name: SkinLesionDataModule
+  dataset_name: SYNSKIN_HAM10000
+  path:
+    pathBase: /home/cristiano/Data_ViConEx
+    train_csv: /home/cristiano/Data_ViConEx/HAM10000/metadata/SYNSKIN_HAM10000_train.csv
+    val_csv: /home/cristiano/Data_ViConEx/HAM10000/metadata/HAM10000_val.csv
+    test_csv: /home/cristiano/Data_ViConEx/HAM10000/metadata/HAM10000_test.csv
+    annotations_csv: /home/cristiano/Data_ViConEx/HAM10000/metadata/annotations_SYNSKIN_HAM10000_colors.csv
+    image_dir: /home/cristiano/Data_ViConEx
+    mask_dir: /home/cristiano/Data_ViConEx
+
+  batch_size: 32  
+  num_workers: 12  # Set 0 for debugging. Default to 8.

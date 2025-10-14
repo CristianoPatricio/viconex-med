@@ -1,0 +1,16 @@
+_target_: src.datamodules.skin_lesion_datamodule.SkinLesionDataModule
+
+cfg:
+  name: SkinLesionDataModule
+  dataset_name: Derm7pt
+  path:
+    pathBase: /home/cristiano/Data_ViConEx
+    train_csv: /home/cristiano/Data_ViConEx/Derm7pt/metadata/derm7pt_train.csv
+    val_csv: /home/cristiano/Data_ViConEx/Derm7pt/metadata/derm7pt_validation.csv
+    test_csv: /home/cristiano/Data_ViConEx/Derm7pt/metadata/derm7pt_test.csv
+    annotations_csv: /home/cristiano/Data_ViConEx/Derm7pt/metadata/annotations_Derm7pt_colors.csv
+    image_dir: /home/cristiano/Data_ViConEx/Derm7pt/images
+    mask_dir: /home/cristiano/Data_ViConEx/Derm7pt/masks
+
+  batch_size: 32  
+  num_workers: 12  # Set 0 for debugging. Default to 8.

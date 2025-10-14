@@ -1,0 +1,16 @@
+_target_: src.datamodules.skin_lesion_datamodule.SkinLesionDataModule
+
+cfg:
+  name: SkinLesionDataModule
+  dataset_name: DDR
+  path:
+    pathBase: /home/cristiano/Data_ViConEx
+    train_csv: /home/cristiano/Data_ViConEx/DDR/metadata/DDR_train_segmentation.csv
+    val_csv: /home/cristiano/Data_ViConEx/DDR/metadata/DDR_valid_segmentation.csv
+    test_csv: /home/cristiano/Data_ViConEx/DDR/metadata/DDR_test_segmentation.csv
+    annotations_csv: /home/cristiano/Data_ViConEx/DDR/metadata/annotations_DDR_lesions_segmentation.csv
+    image_dir: /home/cristiano/Data_ViConEx/DDR/images
+    mask_dir: /home/cristiano/Data_ViConEx/DDR/masks
+
+  batch_size: 32  
+  num_workers: 12  # Set 0 for debugging. Default to 8.

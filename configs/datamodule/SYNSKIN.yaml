@@ -1,0 +1,16 @@
+_target_: src.datamodules.skin_lesion_datamodule.SkinLesionDataModule
+
+cfg:
+  name: SkinLesionDataModule
+  dataset_name: SynSkin
+  path:
+    pathBase: /home/cristiano/Data_ViConEx
+    train_csv: /home/cristiano/Data_ViConEx/SynSkin/metadata/synskin_train_split_refactored.csv
+    val_csv: /home/cristiano/Data_ViConEx/SynSkin/metadata/synskin_val_split_refactored.csv
+    test_csv: /home/cristiano/Data_ViConEx/SynSkin/metadata/synskin_test_split_refactored.csv
+    annotations_csv: /home/cristiano/Data_ViConEx/SynSkin/metadata/annotations_SynSkin_colors_refactored.csv
+    image_dir: /home/cristiano/Data_ViConEx
+    mask_dir: /home/cristiano/Data_ViConEx
+
+  batch_size: 32  
+  num_workers: 12

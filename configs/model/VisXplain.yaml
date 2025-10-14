@@ -1,0 +1,11 @@
+_target_: src.models.visxplain.VisXplain
+
+cfg:
+  name: VisXplain
+  pos_weights: [11.23206107, 10.99401198, 11.30721966, 11.13939394, 10.99401198, 10.56132756]
+  lambda_color: 1.0
+  lambda_attn: 1.0
+  backbone: resnet
+  embed_dim: 2048
+  num_classes: 6
+  patch_num: 7

@@ -1,0 +1,16 @@
+_target_: src.datamodules.skin_lesion_datamodule.SkinLesionDataModule
+
+cfg:
+  name: SkinLesionDataModule
+  dataset_name: SYNSKIN_PH2
+  path:
+    pathBase: /home/cristiano/Data_ViConEx
+    train_csv: /home/cristiano/Data_ViConEx/PH2/metadata/SYNSKIN_PH2_train.csv
+    val_csv: /home/cristiano/Data_ViConEx/PH2/metadata/PH2_val_split.csv
+    test_csv: /home/cristiano/Data_ViConEx/PH2/metadata/PH2_test_split.csv
+    annotations_csv: /home/cristiano/Data_ViConEx/PH2/metadata/annotations_SYNSKIN_PH2_colors.csv
+    image_dir: /home/cristiano/Data_ViConEx
+    mask_dir: /home/cristiano/Data_ViConEx
+
+  batch_size: 16  
+  num_workers: 12  # Set 0 for debugging. Default to 8.

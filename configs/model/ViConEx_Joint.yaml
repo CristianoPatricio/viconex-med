@@ -1,0 +1,17 @@
+_target_: src.models.viconex_joint.ViConEx
+
+cfg:
+  name: ViConEx_Joint
+  backbone: CaiT
+  embed_dim: 384
+  patch_size: 16
+  num_classes: 6
+  visualize_attention_maps: True # Change to True if you want to visualize attention maps
+  attention_type: fused
+  save_to_disc: True # Change to True if you want to save attention maps locally. Only works if visualize_attention_maps=True
+  images_to_visualize: ["ISIC_0034317", "ISIC_0034268", "ISIC_0033445", "ISIC_0028193", "ISIC_0025438"]
+  contrastive_token_loss: True
+  contrastive_loss_weight: 1.0
+  num_cct: 12
+  patch_outputs: True
+  patch_attn_refine: True # refine attention maps with patch-level pairwise affinity

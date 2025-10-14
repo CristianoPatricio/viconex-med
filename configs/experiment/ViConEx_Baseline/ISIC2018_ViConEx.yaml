@@ -1,0 +1,62 @@
+# @package _global_
+
+# to execute this experiment run:
+# python run.py experiment=example_full.yaml
+
+defaults:
+  - override /trainer: default.yaml # override trainer to null so it's not loaded from main config defaults...
+  - override /model: VisXplain.yaml
+  - override /datamodule: ISIC2018.yaml
+
+model:
+  cfg: 
+    num_classes: 5
+    backbone: CaiT
+    pretrained_checkpoint: default 
+    embed_dim: 384
+    patch_size: 16
+    visualize_attention_maps: True # Change to True if you want to visualize attention maps
+    attention_type: fused
+    calculate_xai_metrics: True  # Change to True if you want to calculate XAI metrics
+    save_to_disc: True # Change to True if you want to save attention maps locally. Only works if visualize_attention_maps=True
+    images_to_visualize: ["ISIC_0036259", "ISIC_0021832", "ISIC_0036164", "ISIC_0036288", "ISIC_0022203"]
+    contrastive_token_loss: True
+    contrastive_loss_weight: 1.0
+    concept_mean_loss: False # Loss concept-mean
+    concept_cls_token_loss: True # Loss concept-class
+    concept_patch_token_loss: True # Loss concept-patch
+    num_cct: 2
+    patch_attn_refine: True # refine attention maps with patch-level pairwise affinity
+    pooling: gmp # Choose between {gpm, gap, gwrp}
+    list_concepts: ["globules", "milia_like_cyst", "negative_network", "pigment_network", "streaks"]
+    
+logger:
+  wandb:
+    project: ViConEx-Med
+
+ckpt_path: best 
+
+lr_scheduler:
+  class_path: torch.optim.lr_scheduler.CosineAnnealingWarmRestarts
+  init_args:
+    T_0: 10
+    T_mult: 2
+    eta_min: 1e-6
+
+trainer:
+  max_epochs: 100
+  precision: 32 
+  callbacks: 
+    - class_path: pytorch_lightning.callbacks.LearningRateMonitor
+      init_args:
+        logging_interval: epoch
+    - class_path: pytorch_lightning.callbacks.EarlyStopping
+      init_args:
+        monitor: val_loss
+        patience: 15
+        mode: min
+        min_delta: 0.001
+        verbose: true
+
+name: ViConEx_Baseline_ISIC2018
+seed: 3141

@@ -1,0 +1,22 @@
+ID,Histological Diagnosis,Clinical Diagnosis,Asymmetry,Pigment_Network,Dots_Globules,Streaks,Regression_Areas,Blue_Whitish_Veil,light_brown,dark_brown,black,blue_gray,red,white
+IMD016,,0,0,T,T,A,A,A,1,1,0,0,0,0
+IMD038,,0,0,T,T,A,A,A,0,1,1,0,0,0
+IMD182,,0,0,T,T,A,A,A,1,0,0,0,0,0
+IMD017,,0,0,T,T,A,A,A,1,1,0,0,0,0
+IMD107,,0,0,T,T,A,A,A,1,0,0,0,0,0
+IMD143,,0,0,T,T,A,A,A,1,1,0,0,0,0
+IMD176,,0,0,T,AT,A,A,A,1,1,0,0,0,0
+IMD372,,0,0,T,A,A,A,A,1,0,0,0,0,0
+IMD397,,0,0,T,AT,A,A,A,0,1,0,0,0,0
+IMD019,,1,0,AT,T,A,A,A,0,1,0,0,0,0
+IMD006,,1,2,AT,AT,A,A,A,1,1,0,0,0,0
+IMD014,,1,1,AT,AT,A,P,A,1,0,0,0,0,0
+IMD018,,1,0,AT,AT,A,A,A,0,1,0,0,0,0
+IMD154,,1,0,AT,A,A,P,A,1,0,0,0,0,0
+IMD256,,1,1,AT,A,P,A,A,0,1,0,0,0,0
+IMD280,,1,1,AT,A,A,A,A,1,1,0,0,0,0
+IMD061,,2,2,AT,A,A,P,P,1,0,0,1,0,0
+IMD065,,2,2,AT,A,A,P,P,0,1,1,0,0,0
+IMD219,Melanoma,2,2,AT,AT,A,P,P,1,1,0,1,0,1
+IMD284,Melanoma,2,2,AT,AT,A,A,P,0,1,0,1,0,0
+IMD409,Melanoma,2,2,AT,A,P,P,P,1,1,0,1,0,1

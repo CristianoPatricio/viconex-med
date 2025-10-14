@@ -1,0 +1,64 @@
+# @package _global_
+
+# to execute this experiment run:
+# python run.py experiment=example_full.yaml
+
+defaults:
+  - override /trainer: default.yaml # override trainer to null so it's not loaded from main config defaults...
+  - override /model: ViConEx.yaml
+  - override /datamodule: DDR.yaml
+
+model:
+  cfg: 
+    num_classes: 4
+    backbone: CaiT
+    embed_dim: 384
+    patch_size: 16
+    visualize_attention_maps: True # Change to True if you want to visualize attention maps
+    attention_type: fused
+    calculate_xai_metrics: True  # Change to True if you want to calculate XAI metrics
+    save_to_disc: True # Change to True if you want to save attention maps locally. Only works if visualize_attention_maps=True
+    images_to_visualize: ["007-3756-200", "007-4561-200", "007-6238-300", "007-3722-200", "007-4341-200"]
+    contrastive_token_loss: True
+    contrastive_loss_weight: 1.0
+    concept_mean_loss: False # Loss concept-mean
+    concept_cls_token_loss: True # Loss concept-class
+    concept_patch_token_loss: True # Loss concept-patch
+    concept_text_token_loss: True # Loss concept-text
+    num_cct: 2
+    patch_attn_refine: True # refine attention maps with patch-level pairwise affinity
+    pooling: gmp # Choose between {gmp, gap, gwrp}
+    list_concepts: ["EX", "HE", "MA", "SE"]
+    text_embedding_path: /home/cristiano/phd/CLAT/data/FLAIR_DR_with_EK.pt
+    text_embedding_dim: 512
+    
+logger:
+  wandb:
+    project: MMExplainability
+
+ckpt_path: best 
+
+lr_scheduler:
+  class_path: torch.optim.lr_scheduler.CosineAnnealingWarmRestarts
+  init_args:
+    T_0: 10
+    T_mult: 2
+    eta_min: 1e-6
+
+trainer:
+  max_epochs: 100
+  precision: 32 
+  callbacks: 
+    - class_path: pytorch_lightning.callbacks.LearningRateMonitor
+      init_args:
+        logging_interval: epoch
+    - class_path: pytorch_lightning.callbacks.EarlyStopping
+      init_args:
+        monitor: val_loss
+        patience: 15
+        mode: min
+        min_delta: 0.001
+        verbose: true
+
+name: ViConEx_Multimodal_DDR_GMP_Seed_1618
+seed: 1618
